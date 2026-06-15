@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sneha ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffd1dc);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:#fff;
+}
+
+.container{
+padding:20px;
+}
+
+h1{
+font-size:2rem;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+background:white;
+color:#ff4f81;
+cursor:pointer;
+font-weight:bold;
+}
+
+#birthdayContent{
+display:none;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:40px;
+animation:float 10s linear infinite;
+cursor:pointer;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+#message{
+font-size:20px;
+margin-top:20px;
+line-height:1.7;
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+background:white;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100vh);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="musicScreen">
+<h1>🎵 Ek Chhota Sa Surprise ❤️</h1>
+<p style="margin-bottom:20px;">
+Music play karke aage badho...
+</p>
+
+<audio id="music" controls>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<button onclick="showCountdown()">
+Play Music & Continue ❤️
+</button>
+</div>
+
+<div id="countdownScreen" style="display:none;">
+<h1>❤️ Sneha ❤️</h1>
+<h2 id="countdown"></h2>
+</div>
+
+<div id="birthdayContent">
+
+<h1>🎂 Happy Birthday Sneha 🎂</h1>
+
+<div id="message">
+
+🌹
+
+Jab se tum meri zindagi me aayi ho,
+har din thoda aur khoobsurat lagne laga hai.
+
+Sneha, bas tum hamesha aise hi hansti raho,
+khush raho aur yun hi apni pyari si muskaan se
+sabka dil jeetti raho. ❤️
+
+Tumhari khushi hi meri sabse badi dua hai. 💖
+
+</div>
+
+<br>
+
+<button onclick="showFinal()">
+Yes ❤️
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function showCountdown(){
+document.getElementById("musicScreen").style.display="none";
+document.getElementById("countdownScreen").style.display="block";
+}
+
+function updateCountdown(){
+
+let target=new Date("June 16, 2026 00:00:00").getTime();
+
+let now=new Date().getTime();
+
+let distance=target-now;
+
+if(distance<=0){
+
+document.getElementById("countdownScreen").style.display="none";
+document.getElementById("birthdayContent").style.display="block";
+
+launchCelebration();
+
+return;
+}
+
+let h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((distance%(1000*60*60))/(1000*60));
+let s=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+h+"h "+m+"m "+s+"s";
+}
+
+setInterval(updateCountdown,1000);
+
+function launchCelebration(){
+
+for(let i=0;i<50;i++){
+
+let conf=document.createElement("div");
+conf.className="confetti";
+
+conf.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(conf);
+}
+
+for(let i=0;i<20;i++){
+
+let balloon=document.createElement("div");
+
+balloon.innerHTML="🎈";
+
+balloon.className="balloon";
+
+balloon.style.left=Math.random()*100+"vw";
+
+balloon.onclick=function(){
+
+this.innerHTML="💥";
+
+setTimeout(()=>{
+this.remove();
+},500);
+};
+
+document.body.appendChild(balloon);
+}
+}
+
+function showFinal(){
+
+document.getElementById("message").innerHTML=`
+💖
+
+Sneha...
+
+Aaj tumhara birthday hai,
+lekin gift mujhe mila tha,
+jis din tum meri zindagi me aayi thi. ❤️
+
+Happy Birthday Madam Ji 🎂✨
+
+Bas hamesha aise hi hansti rehna,
+khush rehna aur apni cute si smile
+kabhi mat khona. 🌹❤️
+`;
+}
+
+</script>
+
+</body>
+</html>
